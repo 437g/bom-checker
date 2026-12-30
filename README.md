@@ -120,3 +120,18 @@ bom-checker/
 
 本工具为嘉立创 EDA「AI 驱动硬件开发工具生态热身赛」参赛作品，
 选题来自真实的 BOM 整理踩坑经历。演示视频与报名信息见参赛页。
+
+## 目标验收表
+
+| 目标 | 验收方式 | 状态 |
+|---|---|---|
+| 查出位号重复、数量不符 | `tests/bom_pitfalls.csv` 应报错误 | ✅ 通过 |
+| 查出 NC/DNP 不焊件混入采购单 | `tests/bom_pitfalls.csv` 应报警告 | ✅ 通过 |
+| 查出标称值与料号编码不一致（100K 误抄 100Ω 料号） | `tests/bom_pitfalls.csv` 应报警告 | ✅ 通过 |
+| 干净 BOM 零误报 | `tests/bom_clean.csv` 零错误零警告 | ✅ 通过 |
+| 三板合并单同值不同封装、Type-C 多型号提示 | `tests/bom_merged_3boards.csv` 应报提醒 | ✅ 通过 |
+| 中英文表头、UTF-8/GBK 自动识别 | 三个测试案例覆盖中英文表头 | ✅ 通过 |
+
+复现：`python tests/run_tests.py`，全部断言通过、退出码 0。
+
+#嘉立创EDA AI生态热身赛
